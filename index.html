@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Presupuestos de Construcción</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f5f6f8;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #004aad;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #004aad;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #003680;
+    }
+
+    .resultado {
+      margin-top: 30px;
+      background-color: #eaf3ff;
+      padding: 20px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .resultado h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>¿Cuánto cuesta mi proyecto?</h1>
+    <p>Calcula el costo estimado de tu proyecto de construcción</p>
+  </header>
+
+  <main>
+    <form id="formPresupuesto">
+      <label for="tipo">Tipo de construcción:</label>
+      <select id="tipo" required>
+        <option value="casa">Casa</option>
+        <option value="local">Local comercial</option>
+        <option value="edificio">Edificio</option>
+        <option value="reforma">Reforma</option>
+      </select>
+
+      <label for="metros">Superficie (m²):</label>
+      <input type="number" id="metros" placeholder="Ej: 120" required />
+
+      <label for="nivel">Nivel de terminación:</label>
+      <select id="nivel" required>
+        <option value="basico">Básico</option>
+        <option value="medio">Medio</option>
+        <option value="premium">Premium</option>
+      </select>
+
+      <label for="extras">Extras:</label>
+      <select id="extras">
+        <option value="0">Ninguno</option>
+        <option value="15000">Piscina (+$15,000)</option>
+        <option value="10000">Garage (+$10,000)</option>
+        <option value="5000">Jardín (+$5,000)</option>
+      </select>
+
+      <button type="submit">Calcular presupuesto</button>
+    </form>
+
+    <div class="resultado" id="resultado">
+      <h3>Presupuesto estimado:</h3>
+      <p id="monto"></p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("formPresupuesto").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const tipo = document.getElementById("tipo").value;
+      const metros = parseFloat(document.getElementById("metros").value);
+      const nivel = document.getElementById("nivel").value;
+      const extras = parseFloat(document.getElementById("extras").value);
+
+      if (isNaN(metros) || metros <= 0) {
+        alert("Por favor, ingresa una cantidad válida de metros cuadrados.");
+        return;
+      }
+
+      // Costos base por m² según tipo
+      const costosBase = {
+        casa: 800,
+        local: 950,
+        edificio: 1200,
+        reforma: 600
+      };
+
+      // Factor según nivel de terminación
+      const factores = {
+        basico: 1,
+        medio: 1.25,
+        premium: 1.6
+      };
+
+      const costoBase = costosBase[tipo] * metros;
+      const costoFinal = (costoBase * factores[nivel]) + extras;
+
+      const resultado = document.getElementById("resultado");
+      const monto = document.getElementById("monto");
+
+      monto.textContent = "$" + costoFinal.toLocaleString("es-AR", { minimumFractionDigits: 2 });
+      resultado.style.display = "block";
+    });
+  </script>
+</body>
+</html>
